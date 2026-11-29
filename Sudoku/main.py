@@ -5,7 +5,7 @@ window.title("Prajval's awesome coding skills with help from saharsh but it was 
 
 grid = Frame(window)
 grid.pack(padx =10, pady = 10)
-
+wrong = empty =0
 board = [
     "5-9---4--",
     "7-83-49--",
@@ -31,6 +31,7 @@ solutions =[
 ]
 is_given = [[board[r][c] != "-" for c in range(9)] for r in range(9)]
 cells = [[None] * 9 for _ in range(9)]
+a=0
 for r in range(9):
     for c in range(9):
         value = board[r][c]
@@ -66,7 +67,12 @@ def check():
             else:
                 cells[r][c].config(bg = 'salmon')
                 wrong += 1
+                if wrong == 0 and empty ==0:
+                    l.config(text='You Win', fg = 'lightgreen')
+                else:
+                    l.config(text='Try again', fg = 'orange')
 button = Button(window, text='Check', command= check)
 button.pack(padx=10)
-
+l = Label(window, text= '')
+l.pack(padx = 10)
 window.mainloop()
